@@ -1,11 +1,11 @@
-The following standard libraries are available inside phoenix:
+The following standard libraries are available inside Phoenix:
 
 ## jquery
 https://jquery.com/
 
 ## fontawesome
 
-Fontawesome is used for iconography in phoenix.
+Fontawesome is used for iconography in Phoenix.
 
 credits: https://fontawesome.com/
 
@@ -30,7 +30,7 @@ See the following urls for available icons:
 
 ## devicon
 
-devicon is used for iconography in phoenix.
+devicon is used for iconography in Phoenix.
 
 >usage: similar to fontawesome
 
@@ -38,14 +38,14 @@ devicon is used for iconography in phoenix.
 
 ## file-icons
 
-file-icon is used for iconography in phoenix.
+file-icon is used for iconography in Phoenix.
  
 > usage: similar to fontawesome
 
 credits: https://uiwjs.github.io/file-icons/index.html
 
 ## Additional icon sources
-This is not included in phoenix, but you can get icons from
+This is not included in Phoenix, but you can get icons from
 1. [Ionicons](http://ionicons.com)
 
 ### Usage
