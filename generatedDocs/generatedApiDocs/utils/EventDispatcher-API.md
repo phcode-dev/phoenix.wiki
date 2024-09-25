@@ -37,14 +37,17 @@ To add EventDispatcher methods to any object, call EventDispatcher.makeEventDisp
 
 ### Importing from an extension
 
+### Examples
+
+````javascript
 ```js
 const EventDispatcher = brackets.getModule("utils/EventDispatcher");
 ```
-
 ### Using the global object
-
 The EventDispatcher Object is available within the global context, be it phoenix or phoenix core web workers or node.
+````
 
+````javascript
 ```js
 window.EventDispatcher.makeEventDispatcher(exports); // within phoenix require module
 self.EventDispatcher.makeEventDispatcher(object); // within web worker
@@ -52,7 +55,9 @@ global.EventDispatcher.makeEventDispatcher(exports); // within node module that 
 ```
 
 If you wish to import event dispatcher to your custom web worker, use the following
+````
 
+````javascript
 ```js
 importScripts('<relative path from your extension>/utils/EventDispatcher');
 // this will add the global EventDispatcher to your web-worker. Note that the EventDispatcher in the web worker
@@ -61,9 +66,10 @@ importScripts('<relative path from your extension>/utils/EventDispatcher');
 // `WorkerComm.triggerPeer` API for communication between phcode and web workers.
 self.EventDispatcher.trigger("someEvent"); // within web worker
 ```
-
 ### Sample Usage within extension
+````
 
+````javascript
 ```js
 // in your extension js file.
 define (function (require, exports, module) {
@@ -81,6 +87,7 @@ define (function (require, exports, module) {
     exports.off("sampleEvent", eventHandler);
 }
 ```
+````
 
 ## splitNs
 

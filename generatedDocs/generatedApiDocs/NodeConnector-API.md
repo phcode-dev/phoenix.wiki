@@ -15,6 +15,9 @@ To establish communication between two modules, such as `x.js` in Phoenix and `y
 
 ### Create `NodeConnector` in Phoenix (`x.js`)
 
+### Examples
+
+````javascript
 ```js
 const NodeConnector = require('NodeConnector');
 const XY_NODE_CONNECTOR_ID = 'ext_x_y'; // Use a unique ID
@@ -31,7 +34,9 @@ exports.modifyImage = async function(imageName, imageArrayBuffer) {
 ```
 
 ### Create `NodeConnector` in Node.js (`y.js`)
+````
 
+````javascript
 ```js
 const XY_NODE_CONNECTOR_ID = 'ext_x_y'; // Use the same unique ID
 let nodeConnector = global.createNodeConnector(XY_NODE_CONNECTOR_ID, exports);
@@ -46,14 +51,18 @@ With these steps, a `NodeConnector` is set up, enabling two-way communication.
 ## Executing Functions
 
 To call a Node.js function from Phoenix, use the `execPeer` method.
+````
 
+````javascript
 ```js
 // In `x.js` (Phoenix)
 const fullPath = await nodeConnector.execPeer('getPWDRelative', 'sub/path.html');
 ```
 
 To execute a Phoenix function from Node.js and transfer binary data, pass an optional ArrayBuffer.
+````
 
+````javascript
 ```js
 // In `y.js` (Node.js)
 const { operationDone, buffer } = await nodeConnector.execPeer('modifyImage', {name:'theHills.png'}, imageAsArrayBuffer);
@@ -63,7 +72,9 @@ const { operationDone, buffer } = await nodeConnector.execPeer('modifyImage', {n
 
 The `NodeConnector` object implements all the APIs supported by `utils/EventDispatcher`. You can trigger and listen
 to events between Node.js and Phoenix using the `triggerPeer` and (`on`, `one` or `off`) methods.
+````
 
+````javascript
 ```js
 // In `y.js` (Node.js)
 nodeConnector.on('phoenixProjectOpened', (_event, projectPath) => {
@@ -76,14 +87,18 @@ nodeConnector.one('phoenixProjectOpened', (_event, projectPath) => {
 ```
 
 To raise an event from Phoenix to Node.js:
+````
 
+````javascript
 ```js
 // In `x.js` (Phoenix)
 nodeConnector.triggerPeer('phoenixProjectOpened', '/x/project/folder');
 ```
 
 To Switch off events
+````
 
+````javascript
 ```js
 nodeConnector.off('phoenixProjectOpened'); // will switch off all event handlers of that name.
 ```
@@ -97,7 +112,9 @@ When executing functions that send or receive binary data, ensure that the funct
 optional ArrayBuffer as a parameter. To return binary data, use an object with a `buffer` key.
 
 Example of calling a function in Node.js with binary data transfer:
+````
 
+````javascript
 ```js
 // In `y.js` (Node.js)
 const { operationDone, buffer } = await nodeConnector.execPeer('modifyImage', {name:'name.png'}, imageArrayBuffer);
@@ -108,23 +125,22 @@ const { operationDone, buffer } = await nodeConnector.execPeer('modifyImage', {n
 Use the `triggerPeer` method to send binary data in events. Include the ArrayBuffer as an optional parameter.
 
 Example of sending binary data in an event from Phoenix to Node.js:
+````
 
+````javascript
 ```js
 // In `x.js` (Phoenix)
 const imageArrayBuffer = getSomeImageArrayBuffer(); // Get the ArrayBuffer
 nodeConnector.triggerPeer('imageEdited', 'name.png', imageArrayBuffer);
 ```
-
-*   ## Caveats
-
-<!---->
-
-*   Be cautious when sending large binary data, as it may affect performance and memory usage. Transferring large
-    data is fully supported, but be mindful of performance.
-*   Functions called with `execPeer` and `triggerPeer` must be asynchronous and accept a single argument. An optional
-    second argument can be used to transfer large binary data as an ArrayBuffer.
+## Caveats
+- Be cautious when sending large binary data, as it may affect performance and memory usage. Transferring large
+  data is fully supported, but be mindful of performance.
+- Functions called with `execPeer` and `triggerPeer` must be asynchronous and accept a single argument. An optional
+  second argument can be used to transfer large binary data as an ArrayBuffer.
 
 For more event handling operations and details, refer to the documentation for the `utils/EventDispatcher` module.
+````
 
 ## createNodeConnector
 

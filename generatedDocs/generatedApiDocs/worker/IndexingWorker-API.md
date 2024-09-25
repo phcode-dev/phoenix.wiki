@@ -15,22 +15,25 @@ worker cache to free up the main thread of heavy file access. This is similar to
 
 ## Import
 
+### Examples
+
+````javascript
 ```js
 // usage within extensions:
 const IndexingWorker = brackets.getModule("worker/IndexingWorker");
 ```
-
 ## Extending the indexing worker
-
 You can add your own custom scripts to the indexing worker by following the below example. Suppose you have an
 extension folder with the following structure:
-
-    myExtensionFolder
-    │  my_worker.js // the script that you need to attach to the web worker
-    │  main.js
-
+```
+myExtensionFolder
+│  my_worker.js // the script that you need to attach to the web worker
+│  main.js
+```
 In `main.js` extension module, we can import `my_worker.js` script into `IndexingWorker` by:
+````
 
+````javascript
 ```js
 let ExtensionUtils = brackets.getModule("utils/ExtensionUtils");
 let workerPath = ExtensionUtils.getModulePath(module, "my_worker.js")
@@ -38,17 +41,16 @@ IndexingWorker.loadScriptInWorker(workerPath);
 ```
 
 Once the worker script is loaded with the above step:
-
-*   Phoenix can communicate with worker using the `IndexingWorker` reference in Phoenix.
-*   Worker can communicate with Phoenix with the global `WorkerComm` reference within the Indexing worker.
-
-All utility methods in module [worker/WorkerComm][2] can be used for worker communication.
+* Phoenix can communicate with worker using the `IndexingWorker` reference in Phoenix.
+* Worker can communicate with Phoenix with the global `WorkerComm` reference within the Indexing worker.
+All utility methods in module [worker/WorkerComm](WorkerComm-API) can be used for worker communication.
 
 A global constant `Phoenix.baseURL` is available in the worker context to get the base url from which phoenix was
 launched.
 
 NB: You can use all util methods available in `worker/WorkerComm` as `IndexingWorker` internally uses `WorkerComm`
 to communicate with the underlying worker thread.
+````
 
 ## WorkerComm-APIS
 
@@ -60,21 +62,16 @@ or the global `WorkerComm` reference within the Indexing worker. (See example be
 
 See [worker/WorkerComm][2] for detailed API docs.
 
-### Examples
-
 To Execute a named function `extensionName.sayHello` in the worker from phoenix
-
-```javascript
 // in my_worker.js. It is a good practice to prefix your `[extensionName]`
 // to exec handler to prevent name collisions with other extensions.
 WorkerComm.setExecHandler("extensionName.sayHello", (arg)=>{
-    console.log("hello from worker ", arg); // prints "hello from worker phoenix"
-    return "Hello Phoenix";
-  });
+console.log("hello from worker ", arg); // prints "hello from worker phoenix"
+return "Hello Phoenix";
+});
 // In Phoenix/extension
 let workerMessage = await IndexingWorker.execPeer("extensionName.sayHello", "phoenix");
 console.log(workerMessage); // prints "Hello Phoenix"
-```
 
 ## EVENT_CRAWL_STARTED
 

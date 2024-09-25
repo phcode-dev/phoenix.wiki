@@ -14,6 +14,9 @@ This global can be triggered from anywhere without using require context.
 For Eg. Let's say we have to create a popup notification over the HTML element with ID `showInfileTree`.
 We can do this with the following
 
+### Examples
+
+````javascript
 ```js
 const NotificationUI = brackets.getModule("widgets/NotificationUI");
 // or use window.NotificationUI global object has the same effect.
@@ -22,11 +25,11 @@ notification.done(()=>{
     console.log("notification is closed in ui.");
 })
 ```
-
 ### Advanced example
-
 Another advanced example where you can specify html and interactive components in the notification
+````
 
+````javascript
 ```js
 // note that you can even provide an HTML Element node with
 // custom event handlers directly here instead of HTML text.
@@ -41,8 +44,8 @@ notification1.done((closeReason)=>{
     console.log("notification is closed in ui reason:", closeReason);
 })
 ```
-
-The [createFromTemplate][1] API can be configured with numerous options. See API options below.
+The [createFromTemplate](1) API can be configured with numerous options. See API options below.
+````
 
 ## API
 
@@ -53,7 +56,7 @@ This section outlines the properties and methods available in this module
 This is an instance of the notification returned by the `createFromTemplate` call. The object can be used to
 control the created notification. See Notification docs below.
 
-Type: [Object][2]
+Type: [Object][1]
 
 ### Parameters
 
@@ -64,105 +67,87 @@ Type: [Object][2]
 
 Closes the Notification if is visible and destroys then dom nodes
 
-Type: [function][3]
+Type: [function][2]
 
 ### Parameters
 
-*   `closeType` **[string][4]** an optional reason as to why the notification is closed.
+*   `closeType` **[string][3]** an optional reason as to why the notification is closed.
 
 ## Notification.done
 
 Adds a done callback to the Notification promise. The promise will be resolved
 when the Notification is dismissed. Never rejected.
-
-Type: [function][3]
-
-### Examples
-
 Print the close reason on console when the notification closes
-
-```javascript
 notificationInstance.done((closeReason)=>{
-    console.log(closeReason)
+console.log(closeReason)
 })
-```
+
+Type: [function][2]
 
 ## createFromTemplate
 
 Creates a new notification popup from given template.
 The template can either be a string or a jQuery object representing a DOM node that is *not* in the current DOM.
 
-Type: [function][3]
+Creating a notification popup
+// note that you can even provide an HTML Element node with
+// custom event handlers directly here instead of HTML text.
+let notification1 = NotificationUI.createFromTemplate(
+"<div>Click me to locate the file in file tree</div>", "showInfileTree",{
+allowedPlacements: \['top', 'bottom'],
+dismissOnClick: false,
+autoCloseTimeS: 300 // auto close the popup after 5 minutes
+});
+
+Type: [function][2]
 
 ### Parameters
 
-*   `template` **([string][4] | [Element][5])** A string template or HTML Element to use as the dialog HTML.
-*   `elementID` **[String][4]?** optional id string if provided will show the notification pointing to the element.
+*   `template` **([string][3] | [Element][4])** A string template or HTML Element to use as the dialog HTML.
+*   `elementID` **[String][3]?** optional id string if provided will show the notification pointing to the element.
     If no element is specified, it will be managed as a generic notification.
-*   `options` **[Object][2]?** optional, supported*   options are:
+*   `options` **[Object][1]?** optional, supported*   options are:
     *   `allowedPlacements` - Optional String array with values restricting where the notification will be shown.
         Values can be a mix of `['top', 'bottom', 'left', 'right']`
     *   `autoCloseTimeS` - Time in seconds after which the notification should be auto closed. Default is never.
     *   `dismissOnClick` - when clicked, the notification is closed. Default is true(dismiss). (optional, default `{}`)
 
-### Examples
-
-Creating a notification popup
-
-```javascript
-// note that you can even provide an HTML Element node with
-// custom event handlers directly here instead of HTML text.
-let notification1 = NotificationUI.createFromTemplate(
-  "<div>Click me to locate the file in file tree</div>", "showInfileTree",{
-      allowedPlacements: ['top', 'bottom'],
-      dismissOnClick: false,
-      autoCloseTimeS: 300 // auto close the popup after 5 minutes
-  });
-```
-
-Returns **[Notification][6]** Object with a done handler that resolves when the notification closes.
+Returns **[Notification][5]** Object with a done handler that resolves when the notification closes.
 
 ## createToastFromTemplate
 
 Creates a new toast notification popup from given title and html message.
 The message can either be a string or a jQuery object representing a DOM node that is *not* in the current DOM.
 
-Type: [function][3]
+Creating a toast notification popup
+// note that you can even provide an HTML Element node with
+// custom event handlers directly here instead of HTML text.
+let notification1 = NotificationUI.createToastFromTemplate( "Title here",
+"<div>Click me to locate the file in file tree</div>", {
+dismissOnClick: false,
+autoCloseTimeS: 300 // auto close the popup after 5 minutes
+});
+
+Type: [function][2]
 
 ### Parameters
 
-*   `title` **[string][4]** The title for the notification.
-*   `template` **([string][4] | [Element][5])** A string template or HTML Element to use as the dialog HTML.
+*   `title` **[string][3]** The title for the notification.
+*   `template` **([string][3] | [Element][4])** A string template or HTML Element to use as the dialog HTML.
 *   `options` **{dismissOnClick, autoCloseTimeS, toastStyle}?** optional, supported*   options are:
     *   `autoCloseTimeS` - Time in seconds after which the notification should be auto closed. Default is never.
     *   `dismissOnClick` - when clicked, the notification is closed. Default is true(dismiss).
     *   `toastStyle` - To style the toast notification for error, warning, info etc. Can be
         one of `NotificationUI.NOTIFICATION_STYLES_CSS_CLASS.*` or your own css class name. (optional, default `{}`)
 
-### Examples
+Returns **[Notification][5]** Object with a done handler that resolves when the notification closes.
 
-Creating a toast notification popup
+[1]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
 
-```javascript
-// note that you can even provide an HTML Element node with
-// custom event handlers directly here instead of HTML text.
-let notification1 = NotificationUI.createToastFromTemplate( "Title here",
-  "<div>Click me to locate the file in file tree</div>", {
-      dismissOnClick: false,
-      autoCloseTimeS: 300 // auto close the popup after 5 minutes
-  });
-```
+[2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
 
-Returns **[Notification][6]** Object with a done handler that resolves when the notification closes.
+[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
-[1]: <>
+[4]: https://developer.mozilla.org/docs/Web/API/Element
 
-[2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
-
-[3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
-
-[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
-
-[5]: https://developer.mozilla.org/docs/Web/API/Element
-
-[6]: #notification
+[5]: #notification

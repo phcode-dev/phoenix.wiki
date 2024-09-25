@@ -13,16 +13,20 @@ For Eg. You may have two extensions installed say `angular` extension which has 
 For Making this possible, the `angular-cli` extension makes a named interface available with the ExtensionInterface
 module and `angular` extension can get hold of the interface as and when the extension gets loaded.
 
+### Examples
+
+````javascript
 ```js
 // in angular-cli extension, make a file say cli-interface.js module within the extension, do the following:
 const ExtensionInterface = brackets.getModule("utils/ExtensionInterface"),
 // You can replace exports with any object you want to expose outside the extension really.
 ExtensionInterface.registerExtensionInterface("angularCli", exports);
 ```
-
 Once the interface is registered, the angular extension can get hold of the interface with the following code
 (inside or outside the extension) by using:
+````
 
+````javascript
 ```js
 let angularCli;
 ExtensionInterface.waitAndGetExtensionInterface("angularCli").then(interfaceObj=> angularCli = interfaceObj);
@@ -37,10 +41,14 @@ angularCli.callSomeFunction();
 interface made available.
 
 **NBB:** Do Not use `await waitAndGetExtensionInterface` on tol level require as the module loading might fail.
+````
 
 ## registerExtensionInterface
 
 Registers a named extension interface. Will overwrite if an interface of the same name is already present.
+
+To register an interface `angularCli`
+ExtensionInterface.registerExtensionInterface("angularCli", exports);
 
 Type: [function][1]
 
@@ -48,14 +56,6 @@ Type: [function][1]
 
 *   `extensionInterfaceName` **[string][2]** 
 *   `interfaceObject` **[Object][3]** 
-
-### Examples
-
-To register an interface `angularCli`
-
-```javascript
-ExtensionInterface.registerExtensionInterface("angularCli", exports);
-```
 
 ## isExistsExtensionInterface
 
@@ -74,17 +74,7 @@ Returns **[boolean][4]**
 Returns a promise that gets resolved only when an ExtensionInterface of the given name is registered. Use this
 getter to get hold of extensions interface predictably.
 
-Type: [function][1]
-
-### Parameters
-
-*   `extensionInterfaceName`  
-
-### Examples
-
 To get a registered interface `angularCli`
-
-```javascript
 let angularCli;
 ExtensionInterface.waitAndGetExtensionInterface("angularCli").then(interfaceObj=> angularCli = interfaceObj);
 ...
@@ -92,7 +82,12 @@ if(angularCli){ // check if angular cli is avilable
 angularCli.callSomeFunction();
 }
 ...
-```
+
+Type: [function][1]
+
+### Parameters
+
+*   `extensionInterfaceName`  
 
 Returns **[Promise][5]** 
 

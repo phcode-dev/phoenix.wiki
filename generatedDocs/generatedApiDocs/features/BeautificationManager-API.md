@@ -11,19 +11,22 @@ command. Beautification providers can use this module to register new providers 
 
 Register a Beautification provider with this api.
 
+### Examples
+
+````javascript
 ```js
 // syntax
 BeautificationManager.registerBeautificationProvider(provider, supportedLanguages, priority);
 ```
-
 The API requires three parameters:
-
-1.  `provider`: must implement a  `beautifyEditorProvider` and `beautifyTextProvider` function. See doc below:
-2.  `supportedLanguages`: An array of languages that the provider supports. If `["all"]` is supplied, then the
-    provider will be invoked for all languages. Restrict to specific languages: Eg: `["javascript", "html", "php"]`
-3.  `priority`: Used to break ties among providers for a particular language. Providers with a higher number
+1. `provider`: must implement a  `beautifyEditorProvider` and `beautifyTextProvider` function. See doc below:
+1. `supportedLanguages`: An array of languages that the provider supports. If `["all"]` is supplied, then the
+   provider will be invoked for all languages. Restrict to specific languages: Eg: `["javascript", "html", "php"]`
+1. `priority`: Used to break ties among providers for a particular language. Providers with a higher number
     will be asked for beatified code before those with a lower priority value. Defaults to zero.
+````
 
+````javascript
 ```js
 // to register a provider that will be invoked for all languages. where provider is any object that implements
 // a `beautifyEditorProvider` and `beautifyTextProvider` function
@@ -34,9 +37,10 @@ BeautificationManager.registerBeautificationProvider(provider, ["javascript", "h
 ```
 
 ### removeBeautificationProvider
-
 Removes a registered Beautification provider. The API takes the same arguments as `registerBeautificationProvider`.
+````
 
+````javascript
 ```js
 // syntax
 BeautificationManager.removeBeautificationProvider(provider, supportedLanguages);
@@ -45,10 +49,11 @@ BeautificationManager.removeBeautificationProvider(provider, ["javascript", "htm
 ```
 
 ### provider.beautifyEditorProvider
-
 Each provider must implement the `beautifyEditorProvider` function that returns a promise. The promise either resolves with
 the beautified code details or rejects if there is nothing to beautify for the provider.
+````
 
+````javascript
 ```js
 // function signature
 provider.beautifyEditorProvider = function(editor) {
@@ -70,27 +75,26 @@ provider.beautifyEditorProvider = function(editor) {
 ```
 
 #### The resolved promise object
-
 The resolved promise should either be `null`(indicating that the extension itself has prettified the code and
 doesn't want any further processing from BeautificationManager.) or contain the following details:
-
-1.  `originalText` - string, the original text sent to beautify
-2.  `changedText` - string, this should be the fully prettified text of the whole `originalText` or a fragment of
+1. `originalText` - string, the original text sent to beautify
+1. `changedText` - string, this should be the fully prettified text of the whole `originalText` or a fragment of
     pretty text in `originalText` if a range was selected. If a `fragment` is returned, then the
     `ranges` object must be specified.
-3.  `cursorOffset` - Optional number, if given will set the editor cursor to the position after beautification.
-    either `cursorOffset` or `ranges` can be specified, but not both.
-4.  `ranges` - Optional object, set of 2 cursors that gives details on what range to replace with given changed text.
-    If range is not specified, the full text in the editor will be replaced. range has 2 fields:
-    1.  `replaceStart{line,ch}` - the start of range to replace
-    2.  `replaceEnd{line,ch}` - the end of range to replace
+1. `cursorOffset` - Optional number, if given will set the editor cursor to the position after beautification.
+     either `cursorOffset` or `ranges` can be specified, but not both.
+1. `ranges` - Optional object, set of 2 cursors that gives details on what range to replace with given changed text.
+   If range is not specified, the full text in the editor will be replaced. range has 2 fields:
+   1. `replaceStart{line,ch}` - the start of range to replace
+   1. `replaceEnd{line,ch}` - the end of range to replace
 
 ### provider.beautifyTextProvider
-
 Each provider must implement the `beautifyTextProvider` function that returns a promise.
 The promise either resolves with the beautified code details(same as beautifyEditorProvider) or rejects if
 there is nothing to beautify for the provider.
+````
 
+````javascript
 ```js
 // function signature.
 provider.beautifyTextProvider = function(textToBeautify, filePathOrFileName) {
@@ -107,18 +111,14 @@ provider.beautifyTextProvider = function(textToBeautify, filePathOrFileName) {
         });
     };
 ```
-
 #### Parameters
-
 The `beautifyTextProvider` callback will receive the following arguments.
-
-1.  textToBeautify - string
-2.  filePathOrFileName - string. This will either be a valid file path, or a file name to deduce which language the
-    beautifier is dealing with.
-
+1. textToBeautify - string
+1. filePathOrFileName - string. This will either be a valid file path, or a file name to deduce which language the
+   beautifier is dealing with.
 #### The resolved promise object
-
-The resolved object has the same structure as beautifyEditorProvider resolved promise object.
+ The resolved object has the same structure as beautifyEditorProvider resolved promise object.
+````
 
 ## beautifyEditor
 
