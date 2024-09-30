@@ -61,7 +61,7 @@ Returns an array of all named registered feature gates.
 
 Type: [function][1]
 
-Returns **\[[String][2]]** list of registered features
+Returns **[Array][4]<[string][2]>** list of registered features
 
 ## isFeatureEnabled
 
@@ -94,3 +94,5 @@ Sets the enabled state of a specific feature in the application.
 [2]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
 [3]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+
+[4]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array

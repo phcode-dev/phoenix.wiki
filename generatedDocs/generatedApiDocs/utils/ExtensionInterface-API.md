@@ -30,11 +30,9 @@ Once the interface is registered, the angular extension can get hold of the inte
 ```js
 let angularCli;
 ExtensionInterface.waitAndGetExtensionInterface("angularCli").then(interfaceObj=> angularCli = interfaceObj);
-...
 if(angularCli){ // check if angular cli is avilable
 angularCli.callSomeFunction();
 }
-...
 ```
 
 **Note** that the `angularCli` interface is async populated as and when the cli extension is loaded and the
@@ -75,13 +73,14 @@ Returns a promise that gets resolved only when an ExtensionInterface of the give
 getter to get hold of extensions interface predictably.
 
 To get a registered interface `angularCli`
+
+```js
 let angularCli;
 ExtensionInterface.waitAndGetExtensionInterface("angularCli").then(interfaceObj=> angularCli = interfaceObj);
-...
 if(angularCli){ // check if angular cli is avilable
 angularCli.callSomeFunction();
 }
-...
+```
 
 Type: [function][1]
 

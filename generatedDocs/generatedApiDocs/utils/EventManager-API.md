@@ -111,17 +111,18 @@ bringing in a cross-origin ifrmame say \[`http://mydomain.com`], you should add 
     // Note: for event handler names, please change the `extensionName` to your extension name
     // to prevent collisions. EventHandlers starting with `ph-` and `br-` are reserved as system handlers
     // and not available for use in extensions.
-    window.Phoenix.TRUSTED_ORIGINS \["[http://mydomain.com][7]"] = true;
+    window.Phoenix.TRUSTED_ORIGINS \["[http://mydomain.com][7]"] = true;```js
     EventManager.registerEventHandler("`extensionName`-iframeMessageHandler", exports);
-    exports.on("iframeHelloEvent", function(\_ev, event){
-    console.log(event.data.message);
-    });// Now from your iframe, send a message to the above event handler using:
+    exports.on("iframeHelloEvent", function(_ev, event){
+       console.log(event.data.message);
+    });
+    ```// Now from your iframe, send a message to the above event handler using:```js
     window.parent.postMessage({
-    handlerName: "`extensionName`-iframeMessageHandler",
-    eventName: "iframeHelloEvent",
-    message: "hello world"
-    }, '\*');
-    // `you should replace * with the trusted domains list in production for security.` See how this can be
+        handlerName: "`extensionName`-iframeMessageHandler",
+        eventName: "iframeHelloEvent",
+        message: "hello world"
+    }, '*');
+    ```// `you should replace * with the trusted domains list in production for security.` See how this can be
     // done securely with this example: [https://github.com/phcode-dev/phcode.live/blob/6d64386fbb9d671cdb64622bc48ffe5f71959bff/docs/virtual-server-loader.js#L43][8]
     // Abstract is that, pass in the parentOrigin as a query string parameter in iframe, and validate it against
     // a trusted domains list in your iframe.

@@ -13,6 +13,7 @@ Example: var formatted = StringUtils.format("Hello {0}", "World");
 ### Parameters
 
 *   `str` **[string][1]** The base string
+*   `Arguments` **rest** to be substituted into the string
 
 Returns **[string][1]** Formatted string
 

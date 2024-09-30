@@ -93,11 +93,14 @@ Creating a notification popup
 // note that you can even provide an HTML Element node with
 // custom event handlers directly here instead of HTML text.
 let notification1 = NotificationUI.createFromTemplate(
-"<div>Click me to locate the file in file tree</div>", "showInfileTree",{
-allowedPlacements: \['top', 'bottom'],
-dismissOnClick: false,
-autoCloseTimeS: 300 // auto close the popup after 5 minutes
-});
+
+```js
+  "<div>Click me to locate the file in file tree</div>", "showInfileTree",{
+      allowedPlacements: ['top', 'bottom'],
+      dismissOnClick: false,
+      autoCloseTimeS: 300 // auto close the popup after 5 minutes
+  });
+```
 
 Type: [function][2]
 
@@ -123,10 +126,13 @@ Creating a toast notification popup
 // note that you can even provide an HTML Element node with
 // custom event handlers directly here instead of HTML text.
 let notification1 = NotificationUI.createToastFromTemplate( "Title here",
-"<div>Click me to locate the file in file tree</div>", {
-dismissOnClick: false,
-autoCloseTimeS: 300 // auto close the popup after 5 minutes
-});
+
+```js
+  "<div>Click me to locate the file in file tree</div>", {
+      dismissOnClick: false,
+      autoCloseTimeS: 300 // auto close the popup after 5 minutes
+  });
+```
 
 Type: [function][2]
 
